@@ -691,7 +691,7 @@ public class CJAvifDecoder <: SharedObject & JSInteropType<CJAvifDecoder> {
         obj.toJSValue()
     }
 
-    public static func fromJSValue(context: JSContext, input: JSValue) {
+    public static func fromJSValue(context: JSContext, input: JSValue): CJAvifDecoder {
         let jsObj = input.asObject(context)
         let jsExt = jsObj.getAttachInfo() ?? throw Exception("class: get external failed.")
         let obj = jsExt.cast<CJAvifDecoder>() ?? throw Exception("class: get clazz failed.")

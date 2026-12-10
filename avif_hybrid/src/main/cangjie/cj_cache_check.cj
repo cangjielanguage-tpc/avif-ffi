@@ -98,7 +98,7 @@ public class CJCacheCheck <: SharedObject & JSInteropType<CJCacheCheck> {
         obj.toJSValue()
     }
 
-    public static func fromJSValue(context: JSContext, input: JSValue) {
+    public static func fromJSValue(context: JSContext, input: JSValue): CJCacheCheck {
         let jsObj = input.asObject(context)
         let jsExt = jsObj.getAttachInfo() ?? throw Exception("class: get external failed.")
         let obj = jsExt.cast<CJCacheCheck>() ?? throw Exception("class: get clazz failed.")

@@ -12,7 +12,6 @@ class FileLruCache {
   var path: String = '' //路径
   var lruCache: LruCache<Int64> = LruCache<Int64>() //这个Int64指的是文件的大小 key就是那个url+width+height的md5
   var isInited: Bool = false //是否初始化
-  //var context: StageContext = GlobalContext.getContext().getOrThrow()
   let defaultMaxMemorySize: Int64 = 10 * 1024 * 1024 * 1024 //默认最大内存数
   let defaultMemorySize: Int64 = 1024 * 1024 * 1024 //不设置时候的默认内存
   private let mtx = ReentrantMutex()
@@ -58,7 +57,7 @@ class FileLruCache {
     /**
    * 遍历缓存文件目录，初始化缓存
    */
-  public func initFileCache() {
+  public func initFileCache():Unit{
     if (this.isInited) {
       return
     }
