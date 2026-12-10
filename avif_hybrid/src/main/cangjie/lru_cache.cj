@@ -18,11 +18,11 @@ public class CacheItem<V> {
         return value
     }
 
-    public func setKey(key:String){
+    public func setKey(key:String):Unit{
         this.key = key
     }
 
-    public func setValue(value:V){
+    public func setValue(value:V):Unit{
         this.value = value
     }
 
@@ -67,7 +67,7 @@ class LruCache<V> {
         return old
     }
 
-    public open func clear() {
+    public open func clear() :Unit{
         list.clear()
     }
 

@@ -1,6 +1,6 @@
 package avif4cj
 
-public func convertJSValueToLength(context: JSContext, input: JSValue): Length {
+public func convertJSValueToLength(_: JSContext, input: JSValue): Length {
     if (input.isNumber()) {
         return input.toNumber().vp
     }
@@ -96,22 +96,22 @@ func setFileLruCache(runtime: JSContext, callInfo: JSCallInfo):JSValue{
     return runtime.undefined().toJSValue()
 }
 
-func getFileMaxCountSizeTS(runtime: JSContext, callInfo: JSCallInfo):JSValue{
+func getFileMaxCountSizeTS(runtime: JSContext, _: JSCallInfo):JSValue{
     let size:Int64 = fileLruCache.getFileMaxCountSize()
     return runtime.number(Int32(size)).toJSValue()
 }
 
-func getFileMaxMemorySizeTS(runtime: JSContext, callInfo: JSCallInfo):JSValue{
+func getFileMaxMemorySizeTS(runtime: JSContext, _: JSCallInfo):JSValue{
     let size:Int64 = fileLruCache.getFileMaxMemorySize()
     return runtime.number(Int32(size)).toJSValue()
 }
 
-func getMemoryMaxCountSizeTS(runtime: JSContext, callInfo: JSCallInfo):JSValue{
+func getMemoryMaxCountSizeTS(runtime: JSContext, _: JSCallInfo):JSValue{
     let size:Int64 = memoryLruCache.getMemoryMaxCountSize()
     return runtime.number(Int32(size)).toJSValue()
 }
 
-func getMemoryMaxMemorySizeTS(runtime: JSContext, callInfo: JSCallInfo):JSValue{
+func getMemoryMaxMemorySizeTS(runtime: JSContext, _: JSCallInfo):JSValue{
     let size:Int64 = memoryLruCache.getMemoryMaxMemorySize()
     return runtime.number(Int32(size)).toJSValue()
 }
